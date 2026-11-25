@@ -5,13 +5,13 @@ import { loadManifest } from '../lib/gcs';
 
 // >1000q → 30% of chapters free; 500–900q → 3 chapters free; <500q → app only
 const FREE_CHAPTERS: Record<string, number[]> = {
-  'saa-c03': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], // all 18ch unlocked on web (ch18 = screenshot set)
+  'saa-c03': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], // ch1-17 free on web; ch18 (押题) locked
   'sap-c02': [1, 2, 3, 10],             // 888q (ch10 = reviewed set, free on web)
   'clf-c02': [1, 2, 3],             // 1087q / 11ch → 30% = 3
   'dva-c02': [1, 2, 3],             // 1251q / 13ch → 30% = 3
   'dop-c02': [1, 2, 3],             // 632q
   'aif-c01': [1, 2, 3],             // 528q
-  'aip-c01': [1, 2],                // AIP-C01 screenshot set, all free on web
+  'aip-c01': [],                // 押题題庫 — locked on web, sold in iOS app
   'soa-c02': [],                    // 469q — app only
   'ans-c01': [],                    // 289q — app only
   'dea-c01': [],                    // 240q — app only

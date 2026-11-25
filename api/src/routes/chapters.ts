@@ -6,12 +6,12 @@ import { rubyFor } from '../lib/furigana';
 
 // >1000q → 30% of chapters free; 500–900q → 3 chapters free; <500q → app only
 const FREE_CHAPTERS: Record<string, number[]> = {
-  'saa-c03': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], // all 18ch unlocked on web (ch18 = screenshot set)
+  'saa-c03': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], // ch1-17 free on web; ch18 (押题) locked
   'sap-c02': [1, 2, 3, 10],             // 888q (ch10 = reviewed set, free on web)
   'clf-c02': [1, 2, 3],             // 1087q / 11ch → 30% = 3
   'dva-c02': [1, 2, 3],             // 1251q / 13ch → 30% = 3
   'dop-c02': [1, 2, 3],             // 632q
-  'aip-c01': [1, 2],
+  'aip-c01': [],
   'aif-c01': [1, 2, 3],             // 528q
   'soa-c02': [1],                   // 469q — Ch.1 free preview
   'ans-c01': [1],                   // 289q — Ch.1 free preview
