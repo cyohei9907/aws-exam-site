@@ -20,7 +20,7 @@ const lang = computed(() => settings.lang)
 // ─── i18n ────────────────────────────────────────────────────────────────────
 const t = computed(() => ({
   hero_title:     { ja: 'AWS認定試験を無料で練習', en: 'Free AWS Certification Practice', zh: '免费 AWS 认证备考练习' }[lang.value],
-  hero_sub:       { ja: '7,441問以上・13種の認定資格・3言語対応。ブラウザですぐに始められます。', en: 'Over 7,441 questions across 13 AWS certifications in 3 languages. Start right in your browser.', zh: '超过 7,441 题，覆盖 13 种 AWS 认证，支持 3 种语言。直接在浏览器中开始练习。' }[lang.value],
+  hero_sub:       { ja: '7,441問以上・14種の認定資格・3言語対応。ブラウザですぐに始められます。', en: 'Over 7,441 questions across 14 cloud certifications (AWS & Google Cloud) in 3 languages. Start right in your browser.', zh: '超过 7,441 题，覆盖 14 种云认证（AWS 与 Google Cloud），支持 3 种语言。直接在浏览器中开始练习。' }[lang.value],
   hero_cta:       { ja: '無料で練習を始める', en: 'Start Free Practice', zh: '免费开始练习' }[lang.value],
   hero_app:       { ja: 'iOS アプリを見る', en: 'View iOS App', zh: '查看 iOS 应用' }[lang.value],
   stats_q:        { ja: '収録問題数', en: 'Questions', zh: '题目总数' }[lang.value],
@@ -38,7 +38,7 @@ const t = computed(() => ({
   feat4_d:        { ja: 'iOSアプリでは全問題・AI解説・オフライン学習など上位機能が使えます。', en: 'The iOS app unlocks all questions, AI explanations, offline access, and more.', zh: 'iOS 应用解锁全部题目、AI 解析、离线学习等高级功能。' }[lang.value],
   how_title:      { ja: '使い方', en: 'How It Works', zh: '使用流程' }[lang.value],
   how1_t:         { ja: '認定を選ぶ', en: 'Pick a Certification', zh: '选择认证' }[lang.value],
-  how1_d:         { ja: '13種の認定資格から目標の試験を選択します。', en: 'Choose your target exam from 13 AWS certifications.', zh: '从 13 种 AWS 认证中选择目标考试。' }[lang.value],
+  how1_d:         { ja: '14種の認定資格から目標の試験を選択します。', en: 'Choose your target exam from 14 certifications.', zh: '从 14 种认证中选择目标考试。' }[lang.value],
   how2_t:         { ja: '無料章で練習', en: 'Practice Free Chapters', zh: '练习免费章节' }[lang.value],
   how2_d:         { ja: 'ブラウザ上で無料チャプターの問題を解き、解説で実力を伸ばします。', en: 'Solve free chapter questions in the browser and learn from explanations.', zh: '在浏览器中解答免费章节题目，通过解析提升实力。' }[lang.value],
   how3_t:         { ja: 'アプリで全問挑戦', en: 'Unlock All in the App', zh: '应用解锁全题' }[lang.value],
@@ -65,6 +65,7 @@ const t = computed(() => ({
 const PREFERRED_ORDER = [
   'saa-c03', 'sap-c02', 'clf-c02', 'dva-c02', 'soa-c02', 'dop-c02',
   'aif-c01', 'aip-c01', 'ans-c01', 'das-c01', 'dea-c01', 'mla-c01', 'mls-c01', 'scs-c02',
+  'gcp-pca',
 ]
 
 const CERT_DISPLAY: Record<string, Record<string, string>> = {
@@ -82,6 +83,7 @@ const CERT_DISPLAY: Record<string, Record<string, string>> = {
   'mla-c01': { en: 'Machine Learning Engineer Associate', ja: 'ML エンジニア アソシエイト', zh: '机器学习工程师 - 助理' },
   'mls-c01': { en: 'Machine Learning Specialty', ja: '機械学習 専門知識', zh: '机器学习 - 专项认证' },
   'scs-c02': { en: 'Security Specialty', ja: 'セキュリティ 専門知識', zh: '安全 - 专项认证' },
+  'gcp-pca': { en: 'Google Cloud Professional Cloud Architect', ja: 'Google Cloud Professional Cloud Architect', zh: 'Google Cloud 专业云架构师' },
 }
 
 const CERT_LEVELS: Record<string, string> = {
@@ -89,7 +91,7 @@ const CERT_LEVELS: Record<string, string> = {
   'dva-c02': 'Associate', 'soa-c02': 'Associate', 'dop-c02': 'Professional',
   'aif-c01': 'Foundational', 'ans-c01': 'Specialty', 'das-c01': 'Specialty',
   'dea-c01': 'Associate', 'mla-c01': 'Associate', 'mls-c01': 'Specialty',
-  'scs-c02': 'Specialty', 'aip-c01': 'Professional',
+  'scs-c02': 'Specialty', 'aip-c01': 'Professional', 'gcp-pca': 'Professional',
 }
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -104,6 +106,7 @@ const FREE_CHAPTERS: Record<string, number[]> = {
   'sap-c02': [1, 2, 3, 10],
   'clf-c02': [1, 2, 3], 'dva-c02': [1, 2, 3], 'dop-c02': [1, 2, 3], 'aif-c01': [1, 2, 3],
   'aip-c01': [],
+  'gcp-pca': [1, 2],
   'soa-c02': [], 'ans-c01': [], 'dea-c01': [], 'mla-c01': [],
   'mls-c01': [], 'das-c01': [], 'scs-c02': [],
 }

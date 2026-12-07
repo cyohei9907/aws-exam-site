@@ -31,6 +31,7 @@ const SHORT_LABEL: Record<string, { line1: string; line2?: string }> = {
   'mla-c01': { line1: 'ML Engineer' },
   'mls-c01': { line1: 'Machine', line2: 'Learning' },
   'scs-c02': { line1: 'Security' },
+  'gcp-pca': { line1: 'Cloud', line2: 'Architect' },
 }
 
 const LEVEL_SHORT: Record<Level, string> = {
@@ -45,6 +46,7 @@ const label    = computed(() => SHORT_LABEL[props.certId] ?? { line1: props.cert
 const gradId   = computed(() => `bg-${props.certId}`)
 const shadowId = computed(() => `sh-${props.certId}`)
 const textY1   = computed(() => label.value.line2 ? 57 : 62)
+const isGoogle = computed(() => props.certId.startsWith('gcp-'))
 const levelY   = computed(() => label.value.line2 ? 81 : 74)
 </script>
 
@@ -55,7 +57,7 @@ const levelY   = computed(() => label.value.line2 ? 81 : 74)
     viewBox="0 0 100 100"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
-    :aria-label="`AWS ${level} Certification`"
+    :aria-label="`${isGoogle ? 'Google Cloud' : 'AWS'} ${level} Certification`"
   >
     <defs>
       <linearGradient :id="gradId" x1="0" y1="0" x2="0" y2="1">
@@ -92,12 +94,23 @@ const levelY   = computed(() => label.value.line2 ? 81 : 74)
       font-weight="900"
       fill="white"
       letter-spacing="1.5"
-    >AWS</text>
+     v-if="!isGoogle">AWS</text>
+    <text
+      v-else
+      x="50" y="34"
+      text-anchor="middle"
+      font-family="Arial, sans-serif"
+      font-size="9"
+      font-weight="700"
+      fill="white"
+    >Google Cloud</text>
 
     <!-- AWS smile arc + arrows -->
+    <g v-if="!isGoogle">
     <path d="M 34,37 Q 50,47 66,37" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" />
     <polygon points="32,35 32,40 28,37.5" fill="white" />
     <polygon points="68,35 68,40 72,37.5" fill="white" />
+    </g>
 
     <!-- Cert name line 1 -->
     <text

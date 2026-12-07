@@ -17,6 +17,7 @@ interface PageMeta {
 interface CertEntry {
   en: string; ja: string; zh: string;
   total: number; free: boolean;
+  vendor?: string; code?: string;
 }
 
 const CERT_DATA: Record<string, CertEntry> = {
@@ -31,13 +32,14 @@ const CERT_DATA: Record<string, CertEntry> = {
   'ans-c01': { en: 'Advanced Networking Specialty', ja: '高度なネットワーキング 専門知識', zh: '高级网络 专项认证', total: 289, free: true },
   'dea-c01': { en: 'Data Engineer Associate', ja: 'データエンジニア アソシエイト', zh: '数据工程师 助理', total: 240, free: true },
   'mla-c01': { en: 'Machine Learning Engineer Associate', ja: 'ML エンジニア アソシエイト', zh: '机器学习工程师 助理', total: 91, free: false },
+  'gcp-pca': { en: 'Professional Cloud Architect', ja: 'Professional Cloud Architect', zh: '专业云架构师', total: 130, free: true, vendor: 'Google Cloud', code: 'PCA' },
   'scs-c02': { en: 'Security Specialty', ja: 'セキュリティ 専門知識', zh: '安全 专项認証', total: 286, free: true },
 };
 
 // First N chapters are free to practice in the browser
 const FREE_CHAPTER_LIMIT: Record<string, number> = {
   'saa-c03': 17, 'sap-c02': 3, 'clf-c02': 3,
-  'dva-c02': 3, 'dop-c02': 3, 'aif-c01': 3, 'aip-c01': 0,
+  'dva-c02': 3, 'dop-c02': 3, 'aif-c01': 3, 'aip-c01': 0, 'gcp-pca': 2,
   'soa-c02': 1, 'ans-c01': 1, 'dea-c01': 1, 'scs-c02': 1,
 };
 
@@ -45,6 +47,14 @@ const FREE_CHAPTER_LIMIT: Record<string, number> = {
 const EXTRA_FREE_CHAPTERS: Record<string, number[]> = {
   'sap-c02': [10],
 };
+
+function vendorOf(certId: string): string {
+  return CERT_DATA[certId]?.vendor ?? 'AWS';
+}
+
+function codeOf(certId: string): string {
+  return CERT_DATA[certId]?.code ?? certId.toUpperCase();
+}
 
 function isFreeChap(certId: string, ch: number): boolean {
   if (EXTRA_FREE_CHAPTERS[certId]?.includes(ch)) return true;
@@ -83,44 +93,44 @@ function certMeta(certId: string, lang: Lang, enPath: string): PageMeta {
   const data = CERT_DATA[certId];
   const canonical = lang === 'en' ? `${BASE_URL}/cert/${certId}` : `${BASE_URL}/${lang}/cert/${certId}`;
   const n = fmtN(data.total, lang);
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
 
   if (lang === 'ja') {
     const title = data.free
-      ? `AWS ${id} 無料練習問題 2025 — ${n}問 ${data.ja}`
-      : `AWS ${id} ${data.ja} 練習問題 ${n}問 | iOSアプリで学習`;
+      ? `${vendorOf(certId)} ${id} 無料練習問題 2025 — ${n}問 ${data.ja}`
+      : `${vendorOf(certId)} ${id} ${data.ja} 練習問題 ${n}問 | iOSアプリで学習`;
     return {
       lang, canonical, enPath, ogType: 'website',
       title,
       description: data.free
-        ? `AWS ${id}（${data.ja}）の練習問題 ${n}問。無料チャプターでブラウザからすぐ解答・解説付きで学習。iOSアプリで全問挑戦できます。`
-        : `AWS ${id}（${data.ja}）の練習問題 ${n}問はiOSアプリ限定。AI解説・オフライン学習・進捗管理機能付き。`,
-      keywords: `AWS ${id},${certId},${data.ja},AWS練習問題,AWS模擬試験,AWS問題集,AWS試験対策${data.free ? ',無料' : ''},2025年,AWS認定資格`,
+        ? `${vendorOf(certId)} ${id}（${data.ja}）の練習問題 ${n}問。無料チャプターでブラウザからすぐ解答・解説付きで学習。iOSアプリで全問挑戦できます。`
+        : `${vendorOf(certId)} ${id}（${data.ja}）の練習問題 ${n}問はiOSアプリ限定。AI解説・オフライン学習・進捗管理機能付き。`,
+      keywords: `${vendorOf(certId)} ${id},${certId},${data.ja},AWS練習問題,AWS模擬試験,AWS問題集,AWS試験対策${data.free ? ',無料' : ''},2025年,AWS認定資格`,
     };
   }
   if (lang === 'zh') {
     const title = data.free
-      ? `AWS ${id} 免费练习题 2025 — ${n}道 ${data.zh}`
-      : `AWS ${id} ${data.zh} 练习题 ${n}道 | iOS 应用专属`;
+      ? `${vendorOf(certId)} ${id} 免费练习题 2025 — ${n}道 ${data.zh}`
+      : `${vendorOf(certId)} ${id} ${data.zh} 练习题 ${n}道 | iOS 应用专属`;
     return {
       lang, canonical, enPath, ogType: 'website',
       title,
       description: data.free
-        ? `AWS ${id}（${data.zh}）练习题 ${n} 道，含免费章节，带解析，直接在浏览器练习。iOS App 解锁全部题目。`
-        : `AWS ${id}（${data.zh}）练习题 ${n} 道，iOS App 专属，含 AI 解析、离线学习、进度追踪。`,
-      keywords: `AWS ${id},${certId},${data.zh},AWS练习题,AWS模拟题,AWS题库,AWS备考${data.free ? ',免费' : ''},2025`,
+        ? `${vendorOf(certId)} ${id}（${data.zh}）练习题 ${n} 道，含免费章节，带解析，直接在浏览器练习。iOS App 解锁全部题目。`
+        : `${vendorOf(certId)} ${id}（${data.zh}）练习题 ${n} 道，iOS App 专属，含 AI 解析、离线学习、进度追踪。`,
+      keywords: `${vendorOf(certId)} ${id},${certId},${data.zh},AWS练习题,AWS模拟题,AWS题库,AWS备考${data.free ? ',免费' : ''},2025`,
     };
   }
   const title = data.free
-    ? `AWS ${id} Free Practice Test 2025 — ${n} ${data.en} Exam Questions`
-    : `AWS ${id} Exam Practice — ${n} ${data.en} Questions (iOS App)`;
+    ? `${vendorOf(certId)} ${id} Free Practice Test 2025 — ${n} ${data.en} Exam Questions`
+    : `${vendorOf(certId)} ${id} Exam Practice — ${n} ${data.en} Questions (iOS App)`;
   return {
     lang, canonical, enPath, ogType: 'website',
     title,
     description: data.free
-      ? `Free practice questions for AWS ${id} (${data.en}) exam. ${n} questions with detailed answers and explanations. ${fmtN(Math.ceil(data.total * 0.3 / 100) * 100, 'en')}+ free questions available online. Pass your AWS ${id} exam in 2025.`
-      : `Practice questions for AWS ${id} (${data.en}) exam. ${n} questions with answers. Available in the iOS app with AI explanations and offline access.`,
-    keywords: `AWS ${id}, ${certId}, ${data.en}${data.free ? `, ${certId} practice test free, ${certId} free questions 2025` : ''}, ${certId} exam questions 2025, ${certId} dumps 2025, ${certId} practice test, ${certId} questions answers, AWS ${certId} exam prep, pass ${certId} exam`,
+      ? `Free practice questions for ${vendorOf(certId)} ${id} (${data.en}) exam. ${n} questions with detailed answers and explanations. ${fmtN(Math.ceil(data.total * 0.3 / 100) * 100, 'en')}+ free questions available online. Pass your ${vendorOf(certId)} ${id} exam in 2025.`
+      : `Practice questions for ${vendorOf(certId)} ${id} (${data.en}) exam. ${n} questions with answers. Available in the iOS app with AI explanations and offline access.`,
+    keywords: `${vendorOf(certId)} ${id}, ${certId}, ${data.en}${data.free ? `, ${certId} practice test free, ${certId} free questions 2025` : ''}, ${certId} exam questions 2025, ${certId} dumps 2025, ${certId} practice test, ${certId} questions answers, AWS ${certId} exam prep, pass ${certId} exam`,
   };
 }
 
@@ -129,52 +139,52 @@ function chapterMeta(certId: string, chapter: string, lang: Lang, enPath: string
   const canonical = lang === 'en'
     ? `${BASE_URL}/cert/${certId}/chapter/${chapter}`
     : `${BASE_URL}/${lang}/cert/${certId}/chapter/${chapter}`;
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const free = isFreeChap(certId, parseInt(chapter, 10));
 
   if (lang === 'ja') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `AWS ${id} 第${chapter}章 ${free ? '無料' : ''}練習問題 2025 — ${data.ja}`,
-    description: `AWS ${id}（${data.ja}）の第${chapter}章を本番形式で学習。全問に解説付きで苦手分野を克服。${free ? 'ブラウザ無料で今すぐ解答。' : 'iOSアプリで学習。'}`,
-    keywords: `AWS ${id},${certId},${certId} 第${chapter}章 練習問題${free ? ',無料' : ''},AWS模擬試験,AWS試験対策,2025年,AWS認定資格`,
+    title: `${vendorOf(certId)} ${id} 第${chapter}章 ${free ? '無料' : ''}練習問題 2025 — ${data.ja}`,
+    description: `${vendorOf(certId)} ${id}（${data.ja}）の第${chapter}章を本番形式で学習。全問に解説付きで苦手分野を克服。${free ? 'ブラウザ無料で今すぐ解答。' : 'iOSアプリで学習。'}`,
+    keywords: `${vendorOf(certId)} ${id},${certId},${certId} 第${chapter}章 練習問題${free ? ',無料' : ''},AWS模擬試験,AWS試験対策,2025年,AWS認定資格`,
   };
   if (lang === 'zh') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `AWS ${id} 第${chapter}章 ${free ? '免费' : ''}练习题 2025 — ${data.zh}`,
-    description: `在线练习 AWS ${id}（${data.zh}）第${chapter}章题目，含详细解析，模拟真实考试环境。${free ? '免费使用，无需注册。' : ''}`,
-    keywords: `AWS ${id},${certId},${certId} 第${chapter}章 练习题${free ? ',免费' : ''},AWS模拟题,AWS备考,AWS题库,2025`,
+    title: `${vendorOf(certId)} ${id} 第${chapter}章 ${free ? '免费' : ''}练习题 2025 — ${data.zh}`,
+    description: `在线练习 ${vendorOf(certId)} ${id}（${data.zh}）第${chapter}章题目，含详细解析，模拟真实考试环境。${free ? '免费使用，无需注册。' : ''}`,
+    keywords: `${vendorOf(certId)} ${id},${certId},${certId} 第${chapter}章 练习题${free ? ',免费' : ''},AWS模拟题,AWS备考,AWS题库,2025`,
   };
   return {
     lang, canonical, enPath, ogType: 'article',
-    title: `AWS ${id} Chapter ${chapter} ${free ? 'Free ' : ''}Practice Test 2025 — ${data.en} Exam Questions`,
-    description: `Practice AWS ${id} (${data.en}) exam questions from Chapter ${chapter}. ${free ? 'Free online quiz in real exam format with detailed answer explanations. ' : ''}Pass your AWS ${id} exam in 2025.`,
-    keywords: `AWS ${id} chapter ${chapter}${free ? ' free' : ''}, ${certId} chapter ${chapter} practice test, ${certId} exam questions 2025, ${data.en} chapter ${chapter} quiz, ${certId} questions answers${free ? ' free' : ''}, aws exam practice online 2025`,
+    title: `${vendorOf(certId)} ${id} Chapter ${chapter} ${free ? 'Free ' : ''}Practice Test 2025 — ${data.en} Exam Questions`,
+    description: `Practice ${vendorOf(certId)} ${id} (${data.en}) exam questions from Chapter ${chapter}. ${free ? 'Free online quiz in real exam format with detailed answer explanations. ' : ''}Pass your ${vendorOf(certId)} ${id} exam in 2025.`,
+    keywords: `${vendorOf(certId)} ${id} chapter ${chapter}${free ? ' free' : ''}, ${certId} chapter ${chapter} practice test, ${certId} exam questions 2025, ${data.en} chapter ${chapter} quiz, ${certId} questions answers${free ? ' free' : ''}, aws exam practice online 2025`,
   };
 }
 
 function questionMeta(certId: string, chapter: string, position: number, lang: Lang, enPath: string): PageMeta {
   const data = CERT_DATA[certId];
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const canonical = lang === 'en'
     ? `${BASE_URL}/cert/${certId}/chapter/${chapter}/question/${position}`
     : `${BASE_URL}/${lang}/cert/${certId}/chapter/${chapter}/question/${position}`;
   if (lang === 'ja') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position} | AWS ${id} 第${chapter}章 練習問題 — ${data.ja}`,
-    description: `AWS ${id}（${data.ja}）第${chapter}章 Q${position}の練習問題。解説付きで本番形式で学習。`,
-    keywords: `AWS ${id},${certId},第${chapter}章,Q${position},練習問題,AWS試験対策,無料,2025年`,
+    title: `Q${position} | ${vendorOf(certId)} ${id} 第${chapter}章 練習問題 — ${data.ja}`,
+    description: `${vendorOf(certId)} ${id}（${data.ja}）第${chapter}章 Q${position}の練習問題。解説付きで本番形式で学習。`,
+    keywords: `${vendorOf(certId)} ${id},${certId},第${chapter}章,Q${position},練習問題,AWS試験対策,無料,2025年`,
   };
   if (lang === 'zh') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position} | AWS ${id} 第${chapter}章 练习题 — ${data.zh}`,
-    description: `AWS ${id}（${data.zh}）第${chapter}章 Q${position}练习题，含详细解析。`,
-    keywords: `AWS ${id},${certId},第${chapter}章,Q${position},练习题,AWS备考,免费,2025`,
+    title: `Q${position} | ${vendorOf(certId)} ${id} 第${chapter}章 练习题 — ${data.zh}`,
+    description: `${vendorOf(certId)} ${id}（${data.zh}）第${chapter}章 Q${position}练习题，含详细解析。`,
+    keywords: `${vendorOf(certId)} ${id},${certId},第${chapter}章,Q${position},练习题,AWS备考,免费,2025`,
   };
   return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position} | AWS ${id} Chapter ${chapter} Practice — ${data.en}`,
-    description: `AWS ${id} (${data.en}) Chapter ${chapter} Question ${position} with detailed explanation. Free AWS exam prep 2025.`,
-    keywords: `AWS ${id} chapter ${chapter} question ${position}, ${certId} practice test free 2025, ${certId} exam question, ${data.en}`,
+    title: `Q${position} | ${vendorOf(certId)} ${id} Chapter ${chapter} Practice — ${data.en}`,
+    description: `${vendorOf(certId)} ${id} (${data.en}) Chapter ${chapter} Question ${position} with detailed explanation. Free AWS exam prep 2025.`,
+    keywords: `${vendorOf(certId)} ${id} chapter ${chapter} question ${position}, ${certId} practice test free 2025, ${certId} exam question, ${data.en}`,
   };
 }
 
@@ -257,16 +267,16 @@ export function injectQuestions(
   if (!questions.length) return html;
 
   const data = CERT_DATA[certId];
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const countLabel = lang === 'ja' ? `${questions.length}問`
     : lang === 'zh' ? `${questions.length}道`
     : `${questions.length} Questions`;
-  const heading = lang === 'ja' ? `AWS ${id} 第${chapter}章 練習問題（${countLabel}）`
-    : lang === 'zh' ? `AWS ${id} 第${chapter}章 练习题（${countLabel}）`
-    : `AWS ${id} Chapter ${chapter} Practice Questions (${countLabel})`;
-  const subheading = lang === 'ja' ? `AWS ${id}（${data?.ja ?? id}）第${chapter}章の本番形式の練習問題です。`
-    : lang === 'zh' ? `以下是 AWS ${id}（${data?.zh ?? id}）第${chapter}章的练习题，模拟真实考试环境。`
-    : `Practice questions for the AWS ${id} (${data?.en ?? id}) exam, Chapter ${chapter}.`;
+  const heading = lang === 'ja' ? `${vendorOf(certId)} ${id} 第${chapter}章 練習問題（${countLabel}）`
+    : lang === 'zh' ? `${vendorOf(certId)} ${id} 第${chapter}章 练习题（${countLabel}）`
+    : `${vendorOf(certId)} ${id} Chapter ${chapter} Practice Questions (${countLabel})`;
+  const subheading = lang === 'ja' ? `${vendorOf(certId)} ${id}（${data?.ja ?? id}）第${chapter}章の本番形式の練習問題です。`
+    : lang === 'zh' ? `以下是 ${vendorOf(certId)} ${id}（${data?.zh ?? id}）第${chapter}章的练习题，模拟真实考试环境。`
+    : `Practice questions for the ${vendorOf(certId)} ${id} (${data?.en ?? id}) exam, Chapter ${chapter}.`;
 
   const langPath = lang === 'en' ? '' : `/${lang}`;
   const items = questions.map((q, i) => {
@@ -325,11 +335,11 @@ export function buildHomeJsonLd(lang: Lang): object {
 export function buildCertJsonLd(certId: string, lang: Lang): object | null {
   const data = CERT_DATA[certId];
   if (!data) return null;
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const url = lang === 'en' ? `${BASE_URL}/cert/${certId}` : `${BASE_URL}/${lang}/cert/${certId}`;
-  const name = lang === 'ja' ? `AWS ${id} ${data.ja} 練習問題`
-    : lang === 'zh' ? `AWS ${id} ${data.zh} 练习题`
-    : `AWS ${id} ${data.en} Practice Test`;
+  const name = lang === 'ja' ? `${vendorOf(certId)} ${id} ${data.ja} 練習問題`
+    : lang === 'zh' ? `${vendorOf(certId)} ${id} ${data.zh} 练习题`
+    : `${vendorOf(certId)} ${id} ${data.en} Practice Test`;
   return {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
@@ -339,7 +349,7 @@ export function buildCertJsonLd(certId: string, lang: Lang): object | null {
     'inLanguage': lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : 'en-US',
     'isAccessibleForFree': data.free,
     'educationalLevel': 'Professional',
-    'teaches': `AWS ${id} ${data.en} Certification`,
+    'teaches': `${vendorOf(certId)} ${id} ${data.en} Certification`,
   };
 }
 
@@ -378,13 +388,13 @@ export function buildBreadcrumbJsonLd(lang: Lang, certId?: string, chapter?: num
 export function buildChapterJsonLd(certId: string, chapter: number, lang: Lang, questions: Question[]): object | null {
   const data = CERT_DATA[certId];
   if (!data) return null;
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const url = lang === 'en'
     ? `${BASE_URL}/cert/${certId}/chapter/${chapter}`
     : `${BASE_URL}/${lang}/cert/${certId}/chapter/${chapter}`;
-  const name = lang === 'ja' ? `AWS ${id} 第${chapter}章 練習問題`
-    : lang === 'zh' ? `AWS ${id} 第${chapter}章 练习题`
-    : `AWS ${id} Chapter ${chapter} Practice Quiz`;
+  const name = lang === 'ja' ? `${vendorOf(certId)} ${id} 第${chapter}章 練習問題`
+    : lang === 'zh' ? `${vendorOf(certId)} ${id} 第${chapter}章 练习题`
+    : `${vendorOf(certId)} ${id} Chapter ${chapter} Practice Quiz`;
 
   const hasPart = questions.slice(0, 10).map((q) => {
     const lq = (lang === 'ja' ? q.ja : lang === 'zh' ? q.zh : q.en) ?? q.en;
@@ -420,7 +430,7 @@ export function buildChapterJsonLd(certId: string, chapter: number, lang: Lang, 
     '@type': 'LearningResource',
     'learningResourceType': 'Practice problem',
     'name': name,
-    'about': { '@type': 'Thing', 'name': `AWS ${id} ${data.en}` },
+    'about': { '@type': 'Thing', 'name': `${vendorOf(certId)} ${id} ${data.en}` },
     'url': url,
     'inLanguage': lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : 'en-US',
     'isAccessibleForFree': true,
@@ -439,7 +449,7 @@ export function buildQuestionMeta(
   lang: Lang,
 ): PageMeta {
   const data = CERT_DATA[certId];
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const lq = (lang === 'ja' ? q.ja : lang === 'zh' ? q.zh : q.en) ?? q.en;
   const stem = lq?.stem ?? '';
   const shortStem = stem.length > 70 ? stem.slice(0, 70) + '…' : stem;
@@ -458,21 +468,21 @@ export function buildQuestionMeta(
 
   if (lang === 'ja') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position}: ${shortStem} | AWS ${id} 第${chapter}章`,
+    title: `Q${position}: ${shortStem} | ${vendorOf(certId)} ${id} 第${chapter}章`,
     description: `${stem} 正解: ${correctText}。${snippet}`,
-    keywords: `AWS ${id},${certId},第${chapter}章,Q${position},練習問題,AWS試験対策,無料,2025年`,
+    keywords: `${vendorOf(certId)} ${id},${certId},第${chapter}章,Q${position},練習問題,AWS試験対策,無料,2025年`,
   };
   if (lang === 'zh') return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position}: ${shortStem} | AWS ${id} 第${chapter}章`,
+    title: `Q${position}: ${shortStem} | ${vendorOf(certId)} ${id} 第${chapter}章`,
     description: `${stem} 正确答案: ${correctText}。${snippet}`,
-    keywords: `AWS ${id},${certId},第${chapter}章,Q${position},练习题,AWS备考,免费,2025`,
+    keywords: `${vendorOf(certId)} ${id},${certId},第${chapter}章,Q${position},练习题,AWS备考,免费,2025`,
   };
   return {
     lang, canonical, enPath, ogType: 'article',
-    title: `Q${position}: ${shortStem} | AWS ${id} Ch.${chapter} Practice`,
+    title: `Q${position}: ${shortStem} | ${vendorOf(certId)} ${id} Ch.${chapter} Practice`,
     description: `${stem} Correct answer: ${correctText}. ${snippet}`,
-    keywords: `AWS ${id} Q${position} chapter ${chapter}, ${certId} practice test free 2025, ${certId} exam question, ${data?.en ?? id}`,
+    keywords: `${vendorOf(certId)} ${id} Q${position} chapter ${chapter}, ${certId} practice test free 2025, ${certId} exam question, ${data?.en ?? id}`,
   };
 }
 
@@ -485,7 +495,7 @@ export function buildSingleQuestionJsonLd(
 ): object | null {
   const data = CERT_DATA[certId];
   if (!data) return null;
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const lq = (lang === 'ja' ? q.ja : lang === 'zh' ? q.zh : q.en) ?? q.en;
   if (!lq?.stem) return null;
 
@@ -507,7 +517,7 @@ export function buildSingleQuestionJsonLd(
     'text': lq.stem,
     'url': url,
     'inLanguage': lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : 'en-US',
-    'about': { '@type': 'Thing', 'name': `AWS ${id} ${data.en}` },
+    'about': { '@type': 'Thing', 'name': `${vendorOf(certId)} ${id} ${data.en}` },
   };
 
   if (suggestedAnswer.length) qObj['suggestedAnswer'] = suggestedAnswer;
@@ -527,7 +537,7 @@ export function injectSingleQuestion(
   chapter: number,
 ): string {
   const data = CERT_DATA[certId];
-  const id = certId.toUpperCase();
+  const id = codeOf(certId);
   const lq = (lang === 'ja' ? q.ja : lang === 'zh' ? q.zh : q.en) ?? q.en;
   if (!lq?.stem) return html;
 
@@ -549,7 +559,7 @@ export function injectSingleQuestion(
     .map(k => lq.options?.[k] ? `${k}. ${lq.options![k]}` : k)
     .join(', ');
 
-  const certLabel = lang === 'en' ? `AWS ${id} Ch.${chapter}` : `AWS ${id} 第${chapter}章`;
+  const certLabel = lang === 'en' ? `${vendorOf(certId)} ${id} Ch.${chapter}` : `${vendorOf(certId)} ${id} 第${chapter}章`;
   const qLabel = lang === 'en' ? `Question ${position} of ${total}`
     : lang === 'zh' ? `第 ${position}/${total} 题` : `第 ${position}/${total} 問`;
   const answerLabel = lang === 'en' ? 'Correct Answer' : lang === 'zh' ? '正确答案' : '正解';

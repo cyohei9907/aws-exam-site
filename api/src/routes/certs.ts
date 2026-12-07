@@ -12,6 +12,7 @@ const FREE_CHAPTERS: Record<string, number[]> = {
   'dop-c02': [1, 2, 3],             // 632q
   'aif-c01': [1, 2, 3],             // 528q
   'aip-c01': [],                // 押题題庫 — locked on web, sold in iOS app
+  'gcp-pca': [1, 2],
   'soa-c02': [],                    // 469q — app only
   'ans-c01': [],                    // 289q — app only
   'dea-c01': [],                    // 240q — app only

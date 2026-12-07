@@ -157,6 +157,7 @@ const CERT_DISPLAY: Record<string, { en: string; ja: string; zh: string }> = {
   'mla-c01': { en: 'Machine Learning Engineer Associate', ja: 'ML エンジニア アソシエイト', zh: '机器学习工程师 - 助理' },
   'mls-c01': { en: 'Machine Learning Specialty', ja: '機械学習 専門知識', zh: '机器学习 - 专项认证' },
   'scs-c02': { en: 'Security Specialty', ja: 'セキュリティ 専門知識', zh: '安全 - 专项认证' },
+  'gcp-pca': { en: 'Google Cloud Professional Cloud Architect', ja: 'Google Cloud Professional Cloud Architect', zh: 'Google Cloud 专业云架构师' },
 }
 
 const CERT_LEVELS: Record<string, string> = {
@@ -164,7 +165,7 @@ const CERT_LEVELS: Record<string, string> = {
   'dva-c02': 'Associate', 'soa-c02': 'Associate',    'dop-c02': 'Professional',
   'aif-c01': 'Foundational', 'ans-c01': 'Specialty', 'das-c01': 'Specialty',
   'dea-c01': 'Associate', 'mla-c01': 'Associate',    'mls-c01': 'Specialty',
-  'scs-c02': 'Specialty', 'aip-c01': 'Professional',
+  'scs-c02': 'Specialty', 'aip-c01': 'Professional', 'gcp-pca': 'Professional',
 }
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -179,6 +180,7 @@ const FREE_CHAPTERS: Record<string, number[]> = {
   'sap-c02': [1, 2, 3, 10],
   'clf-c02': [1, 2, 3], 'dva-c02': [1, 2, 3], 'dop-c02': [1, 2, 3], 'aif-c01': [1, 2, 3],
   'aip-c01': [],
+  'gcp-pca': [1, 2],
   'soa-c02': [1], 'ans-c01': [1], 'dea-c01': [1], 'mla-c01': [],
   'mls-c01': [], 'das-c01': [], 'scs-c02': [1],
 }
@@ -224,6 +226,11 @@ const CERT_SEO_TITLES: Record<string, { ja: string; en: string; zh: string }> = 
     ja: 'AWS AIP-C01 生成 AI デベロッパー プロフェッショナル — 163問 無料練習問題',
     en: 'AWS AIP-C01 Generative AI Developer Professional — 163 Free Practice Questions',
     zh: 'AWS AIP-C01 生成式 AI 开发人员专业级 — 163道免费练习题',
+  },
+  'gcp-pca': {
+    ja: 'Google Cloud PCA Google Cloud Professional Cloud Architect — 130問 無料練習問題',
+    en: 'Google Cloud PCA Google Cloud Professional Cloud Architect — 130 Free Practice Questions',
+    zh: 'Google Cloud PCA 专业云架构师 — 130道免费练习题',
   },
   'ans-c01': {
     ja: 'AWS ANS-C01 高度なネットワーキング 専門知識 — 289問 iOSアプリ全問学習',
